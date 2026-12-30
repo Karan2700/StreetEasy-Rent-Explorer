@@ -1,0 +1,123 @@
+feature,coefficient
+numeric__bedrooms,-102.1331359085788
+numeric__bathrooms,608.8449646141844
+numeric__size_sqft,1819.9603842328236
+numeric__min_to_subway,-29.108067215376742
+numeric__floor,260.97432633771314
+numeric__building_age_yrs,-206.64004414502259
+numeric__no_fee,-24.71322966948907
+numeric__has_roofdeck,14.276327545331238
+numeric__has_washer_dryer,36.75985689166619
+numeric__has_doorman,-57.62129157145707
+numeric__has_elevator,-14.127267058124152
+numeric__has_dishwasher,-3.9332641252978346
+numeric__has_patio,-0.8495604223851414
+numeric__has_gym,7.816521423116211
+category__neighborhood_Astoria,-109.70208362668437
+category__neighborhood_Battery Park City,-443.9186160902376
+category__neighborhood_Bay Ridge,-17.460835120115824
+category__neighborhood_Bedford-Stuyvesant,-125.83525363385668
+category__neighborhood_Boerum Hill,-134.63272244278477
+category__neighborhood_Briarwood,-31.63431736560372
+category__neighborhood_Brighton Beach,-105.10797783411573
+category__neighborhood_Brooklyn Heights,305.6924653573737
+category__neighborhood_Brownsville,5.6039517973452195
+category__neighborhood_Bushwick,-171.64435592686945
+category__neighborhood_Carroll Gardens,31.16930072243141
+category__neighborhood_Central Harlem,-283.4145475030291
+category__neighborhood_Central Park South,606.729470492916
+category__neighborhood_Chelsea,250.67320912450526
+category__neighborhood_Chinatown,-205.3303382134758
+category__neighborhood_Clinton Hill,-132.4037586264107
+category__neighborhood_Cobble Hill,176.7771107723007
+category__neighborhood_Columbia St Waterfront District,-22.174584500940725
+category__neighborhood_Coney Island,-101.96769625497677
+category__neighborhood_Crown Heights,4.093884471619578
+category__neighborhood_DUMBO,480.9346909196851
+category__neighborhood_Ditmas Park,28.777475485717574
+category__neighborhood_Downtown Brooklyn,-116.98396427842988
+category__neighborhood_East Flatbush,-76.37600368524909
+category__neighborhood_East Harlem,-0.0927600461211991
+category__neighborhood_East New York,-59.10611012856885
+category__neighborhood_East Village,-144.6818767328608
+category__neighborhood_Elmhurst,2.717639119253661
+category__neighborhood_Financial District,-711.1200045699519
+category__neighborhood_Flatbush,-67.20515171485317
+category__neighborhood_Flatiron,272.0881194544489
+category__neighborhood_Flushing,-19.477275111030274
+category__neighborhood_Forest Hills,-267.6887372892507
+category__neighborhood_Fort Greene,-178.9121148243792
+category__neighborhood_Glendale,-12.7357873973167
+category__neighborhood_Gowanus,18.610996590977056
+category__neighborhood_Gramercy Park,52.97552561116163
+category__neighborhood_Gravesend,-135.47649003263405
+category__neighborhood_Greenpoint,-71.83242234062318
+category__neighborhood_Greenwich Village,297.24987750689587
+category__neighborhood_Greenwood,141.53937546083398
+category__neighborhood_Hamilton Heights,-96.01196870638287
+category__neighborhood_Inwood,-39.90914605377906
+category__neighborhood_Jackson Heights,59.02634781312759
+category__neighborhood_Jamaica Estates,-7.671710050870221
+category__neighborhood_Jamaica Hills,-32.868266718665836
+category__neighborhood_Kensington,45.2242445979205
+category__neighborhood_Kew Gardens,-257.5762951742119
+category__neighborhood_Kew Gardens Hills,64.4486028080149
+category__neighborhood_Little Italy,-55.009669960211504
+category__neighborhood_Long Island City,237.45452448230006
+category__neighborhood_Lower East Side,-307.54071187276907
+category__neighborhood_Manhattan Beach,-147.25097166505907
+category__neighborhood_Manhattanville,6.906766049364413
+category__neighborhood_Midtown,26.701987205785013
+category__neighborhood_Midtown East,-209.01979218736275
+category__neighborhood_Midtown South,-53.64215724897782
+category__neighborhood_Midtown West,-64.53219557995622
+category__neighborhood_Midwood,-7.177718691248301
+category__neighborhood_Morningside Heights,85.19981667177056
+category__neighborhood_Nolita,229.48944209527036
+category__neighborhood_North Corona,0.6976038629562481
+category__neighborhood_Oakland Gardens,14.2464860233098
+category__neighborhood_Ocean Parkway,-138.18723290111183
+category__neighborhood_Park Slope,218.62326022693676
+category__neighborhood_Prospect Heights,25.207735045169112
+category__neighborhood_Prospect Lefferts Gardens,-79.20264766422294
+category__neighborhood_Prospect Park South,-60.512016489196775
+category__neighborhood_Queens Village,28.12951483044112
+category__neighborhood_Red Hook,20.05621478288466
+category__neighborhood_Rego Park,-127.82975676384348
+category__neighborhood_Ridgewood,-62.16148915108411
+category__neighborhood_Rockaway All,-28.521760122589676
+category__neighborhood_Roosevelt Island,-96.27386008763031
+category__neighborhood_Sheepshead Bay,-85.02517242607104
+category__neighborhood_Soho,861.5889039195446
+category__neighborhood_South Richmond Hill,-26.943326524322046
+category__neighborhood_Stuyvesant Town/PCV,-52.65973191946179
+category__neighborhood_Sunnyside,-14.10897927574965
+category__neighborhood_Sunset Park,11.813546102691566
+category__neighborhood_Tribeca,229.34568418236034
+category__neighborhood_Upper East Side,254.43496752254848
+category__neighborhood_Upper West Side,249.8563059343799
+category__neighborhood_Washington Heights,-515.7035108369629
+category__neighborhood_West Harlem,-26.585445835203352
+category__neighborhood_West Village,707.5621546974136
+category__neighborhood_Williamsburg,260.1376691595927
+category__neighborhood_Windsor Terrace,-5.23806541851005
+category__neighborhood_Woodhaven,-8.046104002171619
+category__neighborhood_Woodside,40.340617716768556
+category__submarket_All Downtown,980.7119672325309
+category__submarket_All Midtown,306.23731268242796
+category__submarket_All Upper East Side,158.16110743490802
+category__submarket_All Upper Manhattan,-869.6107962603143
+category__submarket_All Upper West Side,249.85630593438057
+category__submarket_Central Queens,-367.6335620893807
+category__submarket_East Brooklyn,-346.88788342032916
+category__submarket_North Brooklyn,188.3052468189769
+category__submarket_Northeast Queens,-229.99279881951603
+category__submarket_Northwest Brooklyn,448.13363447266244
+category__submarket_Northwest Queens,113.64346157983898
+category__submarket_Prospect Park,98.87826570016082
+category__submarket_South Brooklyn,-653.8806086782438
+category__submarket_South Queens,-47.39989246558688
+category__submarket_The Rockaways,-28.52176012258965
+category__borough_Brooklyn,-265.45134510671573
+category__borough_Manhattan,702.9986096071166
+category__borough_Queens,-437.5472645006365

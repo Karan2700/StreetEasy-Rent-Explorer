@@ -1,0 +1,16 @@
+__pycache__/
+.venv/
+.DS_Store
+.ipynb_checkpoints/
+data/raw/*.csv
+artifacts/*.joblib
+artifacts/parity_cases.json
+artifacts/test_predictions.csv
+artifacts/development.csv
+artifacts/splits.csv
+dist/
+/LINKEDIN.md
+/PROJECT_PLAN.md
+/BUILD_STATUS.md
+/artifacts/deployment_verification.json
+/artifacts/publication_checkpoint.json

@@ -63,7 +63,7 @@ python -m unittest discover -s tests -v
 python scripts/verify_release.py
 ```
 
-Node.js is required for browser parity verification. `BUILD_STATUS.md` records the available checks and their scope.
+Node.js is required for browser parity verification. Automated verification results are recorded in `artifacts/release_verification.json`.
 
 ## Methodology
 

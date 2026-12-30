@@ -1,0 +1,7 @@
+{
+  "winner": "Gradient boosting | engineered | log rent",
+  "selection_metric": "lowest mean grouped CV MAE",
+  "seed": 27,
+  "test_used_for_selection": false,
+  "candidate_count": 15
+}

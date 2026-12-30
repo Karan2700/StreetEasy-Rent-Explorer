@@ -1,0 +1,40 @@
+{
+  "rows": 5000,
+  "columns": 20,
+  "candidate_predictors": 17,
+  "buildings": 2315,
+  "buildings_with_multiple_listings": 815,
+  "listings_in_repeated_buildings": 3500,
+  "duplicate_rows": 0,
+  "missing_by_column": {
+    "rental_id": 0,
+    "building_id": 0,
+    "rent": 0,
+    "bedrooms": 0,
+    "bathrooms": 0,
+    "size_sqft": 0,
+    "min_to_subway": 0,
+    "floor": 0,
+    "building_age_yrs": 0,
+    "no_fee": 0,
+    "has_roofdeck": 0,
+    "has_washer_dryer": 0,
+    "has_doorman": 0,
+    "has_elevator": 0,
+    "has_dishwasher": 0,
+    "has_patio": 0,
+    "has_gym": 0,
+    "neighborhood": 0,
+    "submarket": 0,
+    "borough": 0
+  },
+  "borough_counts": {
+    "Manhattan": 3539,
+    "Brooklyn": 1013,
+    "Queens": 448
+  },
+  "neighborhoods": 93,
+  "zero_bathroom_listings": 18,
+  "fractional_bedroom_listings": 75,
+  "cleaning_decision": "Retain source rows, fractional bedrooms, zero bathrooms, and high rents; no data-driven outlier deletion."
+}

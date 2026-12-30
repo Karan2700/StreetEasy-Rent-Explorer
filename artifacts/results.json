@@ -1,0 +1,182 @@
+{
+  "project": "StreetEasy NYC Rent Explorer",
+  "data_period": "June 2016",
+  "audit": {
+    "rows": 5000,
+    "columns": 20,
+    "candidate_predictors": 17,
+    "buildings": 2315,
+    "buildings_with_multiple_listings": 815,
+    "listings_in_repeated_buildings": 3500,
+    "duplicate_rows": 0,
+    "missing_by_column": {
+      "rental_id": 0,
+      "building_id": 0,
+      "rent": 0,
+      "bedrooms": 0,
+      "bathrooms": 0,
+      "size_sqft": 0,
+      "min_to_subway": 0,
+      "floor": 0,
+      "building_age_yrs": 0,
+      "no_fee": 0,
+      "has_roofdeck": 0,
+      "has_washer_dryer": 0,
+      "has_doorman": 0,
+      "has_elevator": 0,
+      "has_dishwasher": 0,
+      "has_patio": 0,
+      "has_gym": 0,
+      "neighborhood": 0,
+      "submarket": 0,
+      "borough": 0
+    },
+    "borough_counts": {
+      "Manhattan": 3539,
+      "Brooklyn": 1013,
+      "Queens": 448
+    },
+    "neighborhoods": 93,
+    "zero_bathroom_listings": 18,
+    "fractional_bedroom_listings": 75,
+    "cleaning_decision": "Retain source rows, fractional bedrooms, zero bathrooms, and high rents; no data-driven outlier deletion."
+  },
+  "winner": "Gradient boosting | engineered | log rent",
+  "test": [
+    {
+      "model": "Gradient boosting | engineered | log rent",
+      "mae": 696.1189541634905,
+      "rmse": 1190.615408699869,
+      "r2": 0.8502068770292769,
+      "median_absolute_error": 370.89143450605025,
+      "within_10_percent": 0.4805318138651472,
+      "within_20_percent": 0.7692307692307693,
+      "n": 1053
+    },
+    {
+      "model": "Global median",
+      "mae": 1983.8129154795822,
+      "rmse": 3298.7716109940798,
+      "r2": -0.1498822615891604,
+      "median_absolute_error": 989.0,
+      "within_10_percent": 0.19658119658119658,
+      "within_20_percent": 0.36657169990503324,
+      "n": 1053
+    },
+    {
+      "model": "Borough median",
+      "mae": 1873.1509971509972,
+      "rmse": 3137.032564469376,
+      "r2": -0.03988887407091446,
+      "median_absolute_error": 1000.0,
+      "within_10_percent": 0.19943019943019943,
+      "within_20_percent": 0.358974358974359,
+      "n": 1053
+    },
+    {
+      "model": "Neighborhood median",
+      "mae": 1735.1263057929725,
+      "rmse": 2926.291557693249,
+      "r2": 0.0951344242823502,
+      "median_absolute_error": 952.5,
+      "within_10_percent": 0.20797720797720798,
+      "within_20_percent": 0.3855650522317189,
+      "n": 1053
+    }
+  ],
+  "development_rows": 3947,
+  "test_rows": 1053,
+  "development_buildings": 1852,
+  "test_buildings": 463,
+  "building_overlap": 0,
+  "test_only_neighborhoods": [
+    "Corona",
+    "Dyker Heights",
+    "Richmond Hill"
+  ],
+  "top_drivers": [
+    {
+      "feature": "size_sqft",
+      "mae_increase": 960.4501584127895,
+      "std": 11.958116044420139
+    },
+    {
+      "feature": "Location (joint)",
+      "mae_increase": 530.4072535692283,
+      "std": 27.947034956346517
+    },
+    {
+      "feature": "bathrooms",
+      "mae_increase": 161.96328137883842,
+      "std": 12.87872783590129
+    },
+    {
+      "feature": "building_age_yrs",
+      "mae_increase": 54.62520323139297,
+      "std": 4.8704216299595915
+    },
+    {
+      "feature": "floor",
+      "mae_increase": 42.482341866797626,
+      "std": 5.171125729729713
+    },
+    {
+      "feature": "bedrooms",
+      "mae_increase": 23.502953547875926,
+      "std": 4.346162155839022
+    }
+  ],
+  "provenance": {
+    "source_url": "https://raw.githubusercontent.com/Codecademy/datasets/f9cd7e5b2de6d25e1cf356a337095875e1b546a9/streeteasy/streeteasy.csv",
+    "source_page": "https://github.com/Codecademy/datasets/tree/master/streeteasy",
+    "source_commit": "f9cd7e5b2de6d25e1cf356a337095875e1b546a9",
+    "git_blob_sha": "800dd25bb45920fa4602eb47a3801a7d860a64bf",
+    "snapshot_recorded": "2026-12-28",
+    "sample_period": "June 2016",
+    "sha256": "53680c520f3897974c6f7bd1ad4b9b9b2ee94c73726153286ec854e1fe0bd98c",
+    "bytes": 447580,
+    "rows": 5000,
+    "columns": [
+      "rental_id",
+      "building_id",
+      "rent",
+      "bedrooms",
+      "bathrooms",
+      "size_sqft",
+      "min_to_subway",
+      "floor",
+      "building_age_yrs",
+      "no_fee",
+      "has_roofdeck",
+      "has_washer_dryer",
+      "has_doorman",
+      "has_elevator",
+      "has_dishwasher",
+      "has_patio",
+      "has_gym",
+      "neighborhood",
+      "submarket",
+      "borough"
+    ],
+    "version_policy": "Immutable upstream commit URL plus exact-byte SHA-256 and verified Git blob identity. Preserve the original encoding and line endings.",
+    "attribution": "StreetEasy rental sample distributed by Codecademy.",
+    "publication_note": "Raw data is excluded from Git by default. Preserve source attribution and review redistribution terms before public hosting."
+  },
+  "environment": {
+    "python": "3.9.6",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "sklearn": "1.6.1",
+    "matplotlib": "3.9.4",
+    "joblib": "1.5.3"
+  },
+  "notes": [
+    "All source rows retained after integrity checks.",
+    "Main target-based EDA uses development data only.",
+    "Test results are final diagnostics, not further tuning inputs.",
+    "Nonnegative prediction floor is identical in evaluation and deployment.",
+    "Log-target predictions are direct inverse transforms; evaluated in dollars, without claiming conditional-mean unbiasedness.",
+    "Permutation importance comes from one grouped development validation fold; correlated features may share predictive information.",
+    "No calibrated prediction interval is claimed in this release."
+  ]
+}

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="NYC apartment rent estimates, comparable listings, and model evaluation using the June 2016 StreetEasy dataset.">
+<title>StreetEasy NYC Rent Explorer</title>
+<style>
+:root{--paper:#f6f3ea;--card:#fffdf7;--ink:#193d33;--muted:#667268;--line:#dddcd0;--accent:#bf6545;--mint:#dbe7dc;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.5}button,input,select{font:inherit}button,a,input,select{touch-action:manipulation}a{color:inherit}header{border-bottom:1px solid var(--line);padding:22px max(5vw,20px);display:flex;justify-content:space-between;align-items:center;gap:20px}.brand{font-size:13px;font-weight:700;letter-spacing:.15em;text-transform:uppercase}.tag{font-size:11px;letter-spacing:.08em;border:1px solid #bbc9ba;border-radius:20px;padding:6px 10px;white-space:nowrap}.wrap{max-width:1280px;padding:0 5vw;margin:auto}.hero{padding:45px 0 28px;display:grid;grid-template-columns:1.4fr .8fr;align-items:end;gap:45px}.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700}h1{font-family:var(--serif);font-size:clamp(40px,5vw,68px);font-weight:400;line-height:1.02;margin:13px 0 18px;letter-spacing:-.04em}h2{font-family:var(--serif);font-size:27px;font-weight:400;line-height:1.2;margin:0 0 12px}h3{font-size:13px;margin:0 0 12px}.intro{font-size:15px;color:var(--muted);max-width:540px}.hero-note{border-left:2px solid var(--accent);padding-left:18px;font-size:13px;color:var(--muted);margin-bottom:8px}.hero-note strong{display:block;color:var(--ink);margin-bottom:5px}.stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);margin:0 0 30px;padding:16px 0}.stat{padding:0 20px;border-right:1px solid var(--line)}.stat:first-child{padding-left:0}.stat:last-child{border:0}.stat .number{font-size:23px;font-family:var(--serif)}.stat .label{color:var(--muted);font-size:11px}.layout{display:grid;grid-template-columns:380px minmax(0,1fr);gap:28px;align-items:start}.card{background:var(--card);border:1px solid var(--line);border-radius:7px;padding:26px}.form-card{position:sticky;top:15px}.section-label{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:20px 0 10px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{margin-bottom:13px}.field label{display:block;font-size:11px;font-weight:700;margin-bottom:6px}.field select,.field input{width:100%;min-height:41px;background:white;border:1px solid #cdd3c6;border-radius:4px;color:var(--ink);padding:8px 10px}.field input:focus,.field select:focus,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.checks{display:grid;grid-template-columns:1fr 1fr;gap:10px 8px;font-size:11px}.checks label{display:flex;align-items:center;gap:6px}.checks input{accent-color:var(--ink);width:15px;height:15px}.button{width:100%;border:0;border-radius:4px;background:var(--ink);color:var(--card);font-weight:700;font-size:12px;letter-spacing:.03em;padding:14px 16px;cursor:pointer;margin-top:20px}.button:hover{background:#2b5748}.subtle-button{border:0;background:none;color:var(--muted);font-size:11px;text-decoration:underline;cursor:pointer;padding:9px 0}.tiny{font-size:11px;color:var(--muted)}.result{background:var(--ink);color:var(--card);border:0;position:relative;overflow:hidden;min-height:250px}.result:after{content:"";position:absolute;width:240px;height:240px;border:1px solid #ffffff18;border-radius:50%;right:-80px;bottom:-130px;pointer-events:none}.result .eyebrow{color:#afcbbb}.estimate{font-family:var(--serif);font-size:clamp(42px,5vw,66px);line-height:1.15;letter-spacing:-.04em;margin:20px 0 4px}.estimate span{font:12px Arial,sans-serif;color:#bacabd;letter-spacing:0}.result-context{font-size:13px;color:#c7d9c8;margin:0 0 15px}.result-foot{border-top:1px solid #ffffff24;padding-top:13px;font-size:11px;color:#c7d9c8}.stack{display:grid;gap:20px}.section-top{display:flex;align-items:center;justify-content:space-between;gap:20px}.chip{background:var(--mint);padding:5px 9px;border-radius:4px;font-size:10px;white-space:nowrap}.notice{font-size:12px;padding:12px 15px;border-left:3px solid var(--accent);background:#f5e8dc;border-radius:3px;margin:10px 0}.notice:empty{display:none}.compare{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}.compare strong{font-size:24px;font-family:var(--serif);font-weight:400}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:11px}th{text-align:left;color:var(--muted);font-size:10px;font-weight:400;white-space:nowrap;padding:12px 10px 8px;border-bottom:1px solid var(--line)}td{padding:13px 10px;border-bottom:1px solid #ecebdf;white-space:nowrap}th:first-child,td:first-child{padding-left:0}td strong{font-size:12px}.empty{padding:22px 0;color:var(--muted);font-size:13px}.drivers{display:grid;gap:11px;margin-top:18px}.driver{display:grid;grid-template-columns:145px 1fr 48px;gap:12px;align-items:center;font-size:11px}.bar{height:7px;background:#e9ece0;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:#79a18c;border-radius:6px}.caption{font-size:11px;color:var(--muted);margin:12px 0 0}details{border-top:1px solid var(--line);padding:15px 0;font-size:12px}summary{cursor:pointer;font-weight:700}details p,details li{color:var(--muted)}details ul{padding-left:20px}footer{border-top:1px solid var(--line);margin-top:45px;padding:22px 0 30px;font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:20px}.submarket{font-size:10px;color:var(--muted);margin:-6px 0 14px}#status{font-size:12px;min-height:18px}.sr-only{position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden}.analysis-row{display:grid;grid-template-columns:1fr 1fr;gap:20px}.metric{font-size:24px;font-family:var(--serif)}
+@media(max-width:950px){.layout{grid-template-columns:320px 1fr;gap:18px}.card{padding:20px}.wrap{padding:0 3vw}.driver{grid-template-columns:115px 1fr 42px}.hero{gap:25px}.checks{grid-template-columns:1fr}.analysis-row{grid-template-columns:1fr}}
+@media(max-width:720px){header{padding:16px 20px}.brand{font-size:10px;letter-spacing:.1em}.tag{font-size:9px}.wrap{padding:0 20px}.hero{grid-template-columns:1fr;gap:10px;padding-top:30px}.hero-note{font-size:12px;margin-bottom:10px}.layout{grid-template-columns:1fr}.form-card{position:static}.checks{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr;row-gap:14px}.stat:nth-child(3){padding-left:0}.stat:nth-child(2){border:0}.stat .number{font-size:22px}.section-top{gap:10px}.chip{white-space:normal}footer{flex-direction:column;gap:8px}.hero h1{font-size:46px}.driver{grid-template-columns:130px 1fr 40px}}
+</style>
+</head>
+<body>
+<header><div class="brand">StreetEasy Rent Explorer</div><div class="tag">NYC RENT EXPLORER · JUNE 2016 SAMPLE</div></header>
+<main class="wrap">
+  <div class="hero"><div><div class="eyebrow">NYC Apartment Rent Analysis</div><h1>Estimate apartment<br>rent in New York.</h1><p class="intro">Compare rent estimates and similar listings across Manhattan, Brooklyn, and Queens.</p></div><aside class="hero-note"><strong>June 2016 dataset</strong>Estimates reflect the sample period. All rents are in USD per month.</aside></div>
+  <div class="stats" aria-label="Dataset and evaluation summary"><div class="stat"><div class="number" id="rows">—</div><div class="label">source listings</div></div><div class="stat"><div class="number">3 boroughs</div><div class="label">Manhattan · Brooklyn · Queens</div></div><div class="stat"><div class="number" id="test-mae">—</div><div class="label">final test MAE / month</div></div><div class="stat"><div class="number" id="within20">—</div><div class="label">test estimates within 20% of rent</div></div></div>
+  <div class="layout">
+    <form class="card form-card" id="apartment-form"><div class="eyebrow">Apartment Details</div><h2 style="margin-top:10px">Apartment Details</h2><p class="tiny">All amounts are monthly USD. Studios use 0 bedrooms.</p>
+      <div class="section-label">Location</div><div class="field"><label for="borough">Borough</label><select id="borough" name="borough" required></select></div><div class="field"><label for="neighborhood">Neighborhood</label><select id="neighborhood" name="neighborhood" required></select></div><div class="submarket" id="submarket-label"></div>
+      <div class="section-label">Space & building</div><div class="fields">
+        <div class="field"><label for="size_sqft">Size / sq ft</label><input id="size_sqft" name="size_sqft" type="number" min="1" step="1" required></div>
+        <div class="field"><label for="bedrooms">Bedrooms</label><input id="bedrooms" name="bedrooms" type="number" min="0" step="0.5" required></div>
+        <div class="field"><label for="bathrooms">Bathrooms</label><input id="bathrooms" name="bathrooms" type="number" min="0" step="0.5" required></div>
+        <div class="field"><label for="floor">Floor</label><input id="floor" name="floor" type="number" step="1" required></div>
+        <div class="field"><label for="building_age_yrs">Building age / years</label><input id="building_age_yrs" name="building_age_yrs" type="number" min="0" step="1" required></div>
+        <div class="field"><label for="min_to_subway">Minutes to subway</label><input id="min_to_subway" name="min_to_subway" type="number" min="0" step="1" required></div>
+      </div>
+      <div class="section-label">Amenities & fee status</div><div class="checks" id="amenities"></div>
+      <div class="section-label">Optional comparison</div><div class="field"><label for="asking_rent">Asking rent / USD per month</label><input id="asking_rent" type="number" min="1" step="1" placeholder="Enter an asking rent"></div>
+      <button class="button" type="submit">Estimate Rent</button><button class="subtle-button" type="button" id="reset">Reset to example apartment</button><div id="status" role="status" aria-live="polite"></div>
+    </form>
+    <div class="stack">
+      <section class="card result" aria-label="Model estimate"><div class="eyebrow">Estimated Monthly Rent</div><div class="estimate" id="estimate">— <span>/ month</span></div><p class="result-context" id="estimate-context">Choose an apartment to explore.</p><div class="result-foot" id="result-foot">June 2016 sample · Point estimate</div></section>
+      <div id="warnings" aria-live="polite"></div>
+      <section class="card" id="asking-section" hidden><div class="section-top"><h2>Asking Rent Comparison</h2><span class="chip">Model comparison</span></div><div class="compare" id="asking-comparison"></div><p class="caption">The comparison reflects recorded apartment features. Condition, views, and other unrecorded factors may affect rent.</p></section>
+      <section class="card"><div class="section-top"><h2>Comparable Listings</h2><span class="chip" id="comparable-count">Development data only</span></div><p class="tiny" id="comparable-rule"></p><div class="table-wrap" id="comparables"></div><p class="caption">Matched by location, bedroom count, and size. Listings are from the June 2016 sample.</p></section>
+      <section class="card"><div class="eyebrow">Model Analysis</div><h2 style="margin-top:10px">Feature Importance</h2><p class="tiny">Increase in validation MAE after shuffling each feature. Location fields are evaluated together.</p><div class="drivers" id="drivers"></div><p class="caption">Measured on a development validation fold. Importance reflects predictive value; it does not establish causal effects.</p></section>
+      <section class="card"><h2>Test Performance</h2><div class="analysis-row"><div><div class="metric" id="test-r2">—</div><div class="tiny">Final test R²</div></div><div><div class="metric" id="baseline-mae">—</div><div class="tiny">Neighborhood-median baseline MAE</div></div></div><div class="table-wrap" id="model-table"></div>
+        <details><summary>Evaluation Method</summary><p id="evaluation-notes"></p><p>Model choice uses five-fold grouped cross-validation within development data. The test set is evaluated after that choice is frozen. MAE is the average absolute prediction error, in USD per month.</p></details>
+        <details><summary>Dataset Limitations</summary><p>The sample comes from one month in 2016 and three boroughs. It may not represent all apartments, and it omits factors such as condition and views. Amenity associations are not causal estimates. Sparse locations and unusual configurations may be poorly supported.</p></details>
+        <details><summary>Data Source</summary><p>Data: <a href="https://github.com/Codecademy/datasets/tree/master/streeteasy" target="_blank" rel="noopener noreferrer">StreetEasy rental sample distributed by Codecademy</a>. Estimates are calculated locally in your browser.</p><p id="model-name"></p></details>
+      </section>
+    </div>
+  </div>
+  <footer><span>StreetEasy NYC Rent Explorer</span><span>Data: StreetEasy / Codecademy · June 2016</span></footer>
+</main>
+<script id="project-data" type="application/json">__PROJECT_DATA__</script>
+<script>__INFERENCE_JS__</script>
+<script>
+"use strict";
+const DATA = JSON.parse(document.getElementById("project-data").textContent);
+const $ = id => document.getElementById(id);
+const money = x => new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0}).format(x);
+const percent = x => `${(100*x).toFixed(1)}%`;
+const esc = text => String(text).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const modelLabel = name => name.replaceAll(" | ", " · ");
+const friendly = {"no_fee":"No broker fee","has_roofdeck":"Roof deck","has_washer_dryer":"Washer / dryer","has_doorman":"Doorman","has_elevator":"Elevator","has_dishwasher":"Dishwasher","has_patio":"Patio","has_gym":"Gym","size_sqft":"Apartment size","bedrooms":"Bedrooms","bathrooms":"Bathrooms","min_to_subway":"Subway proximity","building_age_yrs":"Building age","floor":"Floor"};
+function fillSelect(id, values, selected){$(id).innerHTML=values.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join("");if(values.includes(selected))$(id).value=selected;}
+function syncNeighborhood(selected){fillSelect("neighborhood",[...new Set(DATA.locations.filter(r=>r.borough===$("borough").value).map(r=>r.neighborhood))].sort(),selected);syncSubmarket();}
+function syncSubmarket(){const location=DATA.locations.find(r=>r.borough===$("borough").value&&r.neighborhood===$("neighborhood").value);$("submarket-label").textContent=location?`${location.submarket} · ${location.n} development listings`:"";}
+function readApartment(){const row={borough:$("borough").value,neighborhood:$("neighborhood").value};const location=DATA.locations.find(r=>r.borough===row.borough&&r.neighborhood===row.neighborhood);row.submarket=location?.submarket;DATA.continuous.forEach(k=>row[k]=$(k).value.trim()===""?NaN:Number($(k).value));DATA.binary.forEach(k=>row[k]=$(k).checked?1:0);return row;}
+function clearEstimate(){ $("estimate").innerHTML='— <span>/ month</span>';$("estimate-context").textContent="Update the details and estimate again.";$("asking-section").hidden=true;$("comparables").innerHTML='<p class="empty">Estimate an apartment to see its matches.</p>';$("comparable-rule").textContent="";$("warnings").innerHTML="";$("status").textContent="Details changed. Update the estimate.";}
+function estimate(){
+  const apartment=readApartment(), validation=RentExplorer.validate(apartment,DATA);const askValue=$("asking_rent").value.trim();const ask=askValue===""?null:Number(askValue);
+  if(ask!==null&&(!Number.isFinite(ask)||ask<=0))validation.errors.push("Asking rent must be positive.");
+  if(validation.errors.length){clearEstimate();$("status").textContent=validation.errors.join(" ");return false;}
+  const prediction=RentExplorer.predict(DATA.model,apartment);
+  $("estimate").innerHTML=`${money(prediction)} <span>/ month</span>`;
+  $("estimate-context").textContent=`${apartment.bedrooms===0?"Studio":apartment.bedrooms+" bedroom"} · ${apartment.size_sqft.toLocaleString("en-US")} sq ft · ${apartment.neighborhood}, ${apartment.borough}`;
+  $("result-foot").textContent=`June 2016 sample · ${validation.location.n} development listings in this location · Point estimate only`;
+  $("warnings").innerHTML=validation.warnings.map(w=>`<div class="notice">${esc(w)}</div>`).join("");
+  $("asking-section").hidden=ask===null;
+  if(ask!==null){const delta=ask-prediction;$("asking-comparison").innerHTML=`<strong>${money(Math.abs(delta))} ${delta>=0?"above":"below"}</strong><span class="tiny">${prediction>0?percent(Math.abs(delta)/prediction):"—"} ${delta>=0?"above":"below"} the model estimate</span>`;}
+  const match=RentExplorer.comparables(DATA.reference,apartment);
+  $("comparable-rule").textContent=match.label;$("comparable-count").textContent=`${match.rows.length} shown · ${match.available} matching`;
+  $("comparables").innerHTML=match.rows.length?`<table><thead><tr><th>Neighborhood</th><th>Beds / baths</th><th>Sq ft</th><th>Recorded rent</th></tr></thead><tbody>${match.rows.map(r=>`<tr><td>${esc(r.neighborhood)}</td><td>${r.bedrooms} / ${r.bathrooms}</td><td>${r.size_sqft.toLocaleString("en-US")}</td><td><strong>${money(r.rent)}</strong></td></tr>`).join("")}</tbody></table>`:'<p class="empty">No matching listings in the supported size and bedroom ranges.</p>';
+  $("status").textContent="Estimate updated.";return true;
+}
+function initialize(){
+  const r=DATA.results,t=r.test[0];$("rows").textContent=r.audit.rows.toLocaleString("en-US");$("test-mae").textContent=money(t.mae);$("within20").textContent=percent(t.within_20_percent);$("test-r2").textContent=t.r2.toFixed(3);
+  const baseline=r.test.find(row=>row.model==="Neighborhood median");$("baseline-mae").textContent=baseline?money(baseline.mae):"Selected model";
+  fillSelect("borough",[...new Set(DATA.locations.map(x=>x.borough))].sort(),DATA.example.borough);syncNeighborhood(DATA.example.neighborhood);
+  $("amenities").innerHTML=DATA.binary.map(k=>`<label><input type="checkbox" id="${k}" name="${k}">${friendly[k]}</label>`).join("");
+  DATA.continuous.forEach(k=>$(k).value=DATA.example[k]);DATA.binary.forEach(k=>$(k).checked=Boolean(DATA.example[k]));
+  const drivers=DATA.drivers.slice(0,7);const maximum=Math.max(1,...drivers.map(d=>d.mae_increase));$("drivers").innerHTML=drivers.map(d=>`<div class="driver"><span>${esc(friendly[d.feature]??d.feature.replaceAll("_"," "))}</span><div class="bar"><i style="width:${Math.max(0,d.mae_increase)/maximum*100}%"></i></div><span>${money(d.mae_increase)}</span></div>`).join("");
+  $("evaluation-notes").textContent=`${r.development_rows.toLocaleString("en-US")} development listings and ${r.test_rows.toLocaleString("en-US")} final test listings. ${r.test_buildings.toLocaleString("en-US")} buildings were reserved for testing. Building overlap: ${r.building_overlap}.`;
+  $("model-name").textContent=`Model: ${modelLabel(r.winner)}.`;
+  $("model-table").innerHTML=`<table><thead><tr><th>Final test evaluation</th><th>MAE / month</th><th>R²</th></tr></thead><tbody>${r.test.map(x=>`<tr><td>${esc(modelLabel(x.model))}</td><td>${money(x.mae)}</td><td>${x.r2.toFixed(3)}</td></tr>`).join("")}</tbody></table>`;
+  estimate();
+}
+$("borough").addEventListener("change",()=>{syncNeighborhood();clearEstimate();});$("neighborhood").addEventListener("change",()=>{syncSubmarket();clearEstimate();});
+$("apartment-form").addEventListener("input",clearEstimate);
+$("apartment-form").addEventListener("submit",event=>{event.preventDefault();estimate();});
+$("reset").addEventListener("click",()=>{$("asking_rent").value="";initialize();});
+initialize();
+</script>
+</body>
+</html>
